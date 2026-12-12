@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="converter" aria-labelledby="title">
+    <header>
+      <div class="thermo" aria-hidden="true">🌡️</div>
+      <h1 id="title">Temperature Converter</h1>
+      <p class="subtitle">Convert between Celsius, Fahrenheit and Kelvin</p>
+    </header>
+
+    <form id="converterForm" novalidate>
+      <div class="field">
+        <label for="tempInput">Temperature value</label>
+        <input
+          type="text"
+          id="tempInput"
+          inputmode="decimal"
+          placeholder="e.g. 36.6"
+          autocomplete="off"
+          aria-describedby="errorMsg">
+      </div>
+
+      <fieldset class="field">
+        <legend>Input unit</legend>
+        <div class="unit-options">
+          <label class="unit">
+            <input type="radio" name="unit" value="C" checked>
+            <span>°C<small>Celsius</small></span>
+          </label>
+          <label class="unit">
+            <input type="radio" name="unit" value="F">
+            <span>°F<small>Fahrenheit</small></span>
+          </label>
+          <label class="unit">
+            <input type="radio" name="unit" value="K">
+            <span>K<small>Kelvin</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p id="errorMsg" class="error" role="alert" aria-live="assertive"></p>
+
+      <button type="submit" id="convertBtn" class="convert-btn">Convert</button>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <h2>Results</h2>
+      <div class="result-grid">
+        <div class="result" id="resC">
+          <span class="result-label">Celsius</span>
+          <span class="result-value">—</span>
+        </div>
+        <div class="result" id="resF">
+          <span class="result-label">Fahrenheit</span>
+          <span class="result-value">—</span>
+        </div>
+        <div class="result" id="resK">
+          <span class="result-label">Kelvin</span>
+          <span class="result-value">—</span>
+        </div>
+      </div>
+      <p id="summary" class="summary"></p>
+    </section>
+
+    <footer class="foot">Built for the Oasis Infobyte SIP · Web Development Level 1</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
